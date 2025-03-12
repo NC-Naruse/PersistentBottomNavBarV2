@@ -321,8 +321,8 @@ class _PersistentTabViewState extends State<PersistentTabView> {
                 if (widget.navigationShell != null) {
                   widget.navigationShell!.goBranch(
                     index,
-                    initialLocation: widget.popAllScreensOnTapOfSelectedTab &&
-                        index == widget.navigationShell!.currentIndex,
+                    initialLocation: (widget.popAllScreensOnTapOfSelectedTab &&
+                        index == widget.navigationShell!.currentIndex) || widget.popAllScreensOnTapAnyTabs,
                   );
                 } else {
                   final oldIndex = _controller.index;
